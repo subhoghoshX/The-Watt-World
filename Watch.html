@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Watt World | Home</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="site data/IMG/logo png.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --secondary: #9d4edd;
+            --dark: #0a0a1f;
+            --darker: #050510;
+            --light: #e2e2e2;
+            --accent: #ff2a6d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 243, 255, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 10, 31, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--primary);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-image {
+    height: 40px; /* Adjust as needed */
+    width: auto;
+}
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .book-me {
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .book-me:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(255, 42, 109, 0.7);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 160px);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+            padding: 2rem 2rem 0;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .videos-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .video-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding: 0 2rem;
+        }
+
+        .filter-btn {
+            background: rgba(10, 10, 31, 0.7);
+            color: var(--light);
+            border: 1px solid var(--secondary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: rgba(10, 10, 31, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--secondary);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.4);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--primary);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .video-thumbnail:hover .play-icon {
+            background: rgba(0, 243, 255, 0.8);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-content {
+            padding: 1.5rem;
+        }
+
+        .video-category {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .video-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .video-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--light);
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .watch-btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid var(--primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .watch-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        /* Mobile Video Player */
+        .video-player-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 16, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .mobile-player {
+            width: 100%;
+            max-width: 400px;
+            margin: 2rem auto;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #111;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .player-header {
+            background: #222;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .player-title {
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            max-width: 70%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .player-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .player-close:hover {
+            color: var(--accent);
+        }
+
+        .player-screen {
+            width: 100%;
+            height: 250px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .youtube-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .player-controls {
+            background: #222;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #444;
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .progress {
+            position: absolute;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            width: 30%;
+        }
+
+        .control-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .control-left, .control-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            color: var(--primary);
+        }
+
+        .play-pause {
+            background: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111;
+        }
+
+        .player-info {
+            padding: 1rem;
+            background: #1a1a1a;
+        }
+
+        .info-title {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .featured-video {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background: rgba(10, 10, 31, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .featured-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .featured-category {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .featured-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .featured-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                text-shadow: 0 0 10px var(--primary);
+            }
+            50% {
+                text-shadow: 0 0 20px var(--primary), 0 0 30px var(--primary);
+            }
+            100% {
+                text-shadow: 0 0 10px var(--primary);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 31, 0.95);
+                flex-direction: column;
+                padding: 1rem 0;
+                text-align: center;
+                border-top: 1px solid var(--primary);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .featured-video {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                padding: 1rem 1rem 0;
+            }
+
+            .page-subtitle {
+                padding: 0 1rem;
+            }
+
+            .videos-container {
+                padding: 0 1rem 2rem;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-filters {
+                padding: 0 1rem;
+            }
+
+            .mobile-player {
+                margin: 1rem auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+    <img src="site data/IMG/logo png.png" alt="The Watt World" class="logo-image">
+    <span>The Watt World</span>
+</div>
+            
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="article.html">Articles</a>
+                <a href="watch.html" class="active">Watch Now</a>
+                <a href="bts.html">BTS</a>
+                <a href="about.html">About Us</a>
+                <a href="supporter.html">Supporter</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            
+            <button class="book-me" id="bookMeBtn">
+                <i class="fas fa-rocket"></i> Book Me
+            </button>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1 class="page-title">Watch Now</h1>
+        <p class="page-subtitle">Explore our collection of sci-fi videos, from futuristic technology deep dives to speculative fiction stories and analysis.</p>
+        
+        <div class="video-filters">
+            <button class="filter-btn active">All Videos</button>
+            <button class="filter-btn">Technology</button>
+            <button class="filter-btn">Space</button>
+            <button class="filter-btn">AI & Robotics</button>
+            <button class="filter-btn">Cyberpunk</button>
+            <button class="filter-btn">Future Societies</button>
+        </div>
+        
+        <div class="videos-container">
+            <div class="featured-video floating">
+                <div class="featured-content">
+                    <span class="featured-category">Featured</span>
+                    <h2 class="featured-title">The Future of Energy Revolution</h2>
+                    <p class="featured-description">Exploring revolutionary energy sources that could power our future civilizations. From fusion reactors to zero-point energy, we examine the science behind sci-fi power sources.</p>
+                    <div class="video-meta">
+                        <span><i class="far fa-calendar"></i> October 18, 2023</span>
+                        <span><i class="far fa-clock"></i> 15 min</span>
+                    </div>
+                    <button class="watch-btn watch-video" style="margin-top: 1.5rem;" data-video="jNQXAC9IVRw" data-title="The Future of Energy Revolution">Watch Now</button>
+                </div>
+                <img src="https://via.placeholder.com/600x400/0a0a1f/00f3ff?text=Future+Energy" alt="Future Energy" class="featured-image">
+                <div class="play-icon">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            
+            <div class="videos-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x200/0a0a1f/9d4edd?text=Time+Travel" alt="Time Travel Paradoxes">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <span class="video-category">Science & Tech</span>
+                        <h3 class="video-title">Time Travel Paradoxes Explained</h3>
+                        <p class="video-description">Unraveling the complexities of time travel and the paradoxes that come with it. From grandfather paradoxes to bootstrap paradoxes.</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-calendar"></i> October 12, 2023</span>
+                            <span><i class="far fa-clock"></i> 12 min</span>
+                        </div>
+                        <button class="watch-btn watch-video" data-video="dQw4w9WgXcQ" data-title="Time Travel Paradoxes Explained">Watch Now</button>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x200/0a0a1f/ff2a6d?text=Alien+Tech" alt="Alien Technology">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <span class="video-category">Space</span>
+                        <h3 class="video-title">Alien Technology: Sci-Fi vs Reality</h3>
+                        <p class="video-description">What would alien civilizations look like? Scientific theories meet sci-fi imagination in this exploration of extraterrestrial technology.</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-calendar"></i> October 5, 2023</span>
+                            <span><i class="far fa-clock"></i> 18 min</span>
+                        </div>
+                        <button class="watch-btn watch-video" data-video="L_jWHffIx5E" data-title="Alien Technology: Sci-Fi vs Reality">Watch Now</button>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x200/0a0a1f/00f3ff?text=Quantum+Computing" alt="Quantum Computing">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <span class="video-category">Technology</span>
+                        <h3 class="video-title">Quantum Computing Breakthroughs</h3>
+                        <p class="video-description">Exploring the latest developments in quantum computing and how they're shaping our future, from encryption to AI.</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-calendar"></i> September 28, 2023</span>
+                            <span><i class="far fa-clock"></i> 14 min</span>
+                        </div>
+                        <button class="watch-btn watch-video" data-video="JhHMJCUmq28" data-title="Quantum Computing Breakthroughs">Watch Now</button>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x200/0a0a1f/9d4edd?text=Cyberpunk+City" alt="Cyberpunk Cities">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <span class="video-category">Cyberpunk</span>
+                        <h3 class="video-title">Building Cyberpunk Cities</h3>
+                        <p class="video-description">How architects and designers are creating futuristic urban landscapes inspired by cyberpunk aesthetics and technology.</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-calendar"></i> September 22, 2023</span>
+                            <span><i class="far fa-clock"></i> 16 min</span>
+                        </div>
+                        <button class="watch-btn watch-video" data-video="9bZkp7q19f0" data-title="Building Cyberpunk Cities">Watch Now</button>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://via.placeholder.com/400x200/0a0a1f/ff2a6d?text=AI+Ethics" alt="AI Ethics">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <span class="video-category">AI & Robotics</span>
+                        <h3 class="video-title">The Ethics of Artificial Intelligence</h3>
+                        <p class="video-description">Exploring the moral dilemmas of creating intelligent machines and how science fiction has shaped our understanding of AI ethics.</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-calendar"></i> September 15, 2023</span>
+                            <span><i class="far fa-clock"></i> 20 min</span>
+                        </div>
+                        <button class="watch-btn watch-video" data-video="kXYiU_JCYtU" data-title="The Ethics of Artificial Intelligence">Watch Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Video Player -->
+    <div class="video-player-modal" id="videoPlayerModal">
+        <div class="mobile-player">
+            <div class="player-header">
+                <div class="player-title" id="playerTitle">Video Title</div>
+                <button class="player-close" id="playerClose">&times;</button>
+            </div>
+            <div class="player-screen">
+                <iframe class="youtube-iframe" id="youtubeIframe" 
+                    src="" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="player-controls">
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+                <div class="control-buttons">
+                    <div class="control-left">
+                        <button class="control-btn" id="rewindBtn"><i class="fas fa-step-backward"></i></button>
+                        <button class="control-btn play-pause" id="playPauseBtn"><i class="fas fa-pause"></i></button>
+                        <button class="control-btn" id="forwardBtn"><i class="fas fa-step-forward"></i></button>
+                    </div>
+                    <div class="control-right">
+                        <button class="control-btn" id="volumeBtn"><i class="fas fa-volume-up"></i></button>
+                        <button class="control-btn" id="fullscreenBtn"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="player-info">
+                <div class="info-title" id="infoTitle">Video Title</div>
+                <div class="info-meta">
+                    <span>The Watt World</span>
+                    <span id="viewCount">250K views</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-patreon"></i></a>
+        </div>
+        <p class="copyright">© 2023 The Watt World. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Video data with unique YouTube IDs for each video
+        const videos = {
+            'featured': {
+                id: 'jNQXAC9IVRw', // First YouTube video
+                title: 'The Future of Energy Revolution',
+                category: 'Technology',
+                views: '350K'
+            },
+            'time-travel': {
+                id: 'dQw4w9WgXcQ', // Rick Astley - Never Gonna Give You Up
+                title: 'Time Travel Paradoxes Explained',
+                category: 'Science & Tech',
+                views: '280K'
+            },
+            'alien-tech': {
+                id: 'L_jWHffIx5E', // Smash Mouth - All Star
+                title: 'Alien Technology: Sci-Fi vs Reality',
+                category: 'Space',
+                views: '420K'
+            },
+            'quantum': {
+                id: 'JhHMJCUmq28', // C418 - Sweden (Minecraft)
+                title: 'Quantum Computing Breakthroughs',
+                category: 'Technology',
+                views: '190K'
+            },
+            'cyberpunk': {
+                id: '9bZkp7q19f0', // PSY - Gangnam Style
+                title: 'Building Cyberpunk Cities',
+                category: 'Cyberpunk',
+                views: '310K'
+            },
+            'ai-ethics': {
+                id: 'kXYiU_JCYtU', // Nyan Cat
+                title: 'The Ethics of Artificial Intelligence',
+                category: 'AI & Robotics',
+                views: '275K'
+            }
+        };
+
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinksContainer = document.querySelector('.nav-links');
+            const bookMeBtn = document.getElementById('bookMeBtn');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const watchBtns = document.querySelectorAll('.watch-video');
+            const videoPlayerModal = document.getElementById('videoPlayerModal');
+            const playerClose = document.getElementById('playerClose');
+            const youtubeIframe = document.getElementById('youtubeIframe');
+            const playerTitle = document.getElementById('playerTitle');
+            const infoTitle = document.getElementById('infoTitle');
+            const viewCount = document.getElementById('viewCount');
+            const playIcons = document.querySelectorAll('.play-icon');
+            const featuredImage = document.querySelector('.featured-image');
+            
+            // Control buttons
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const rewindBtn = document.getElementById('rewindBtn');
+            const forwardBtn = document.getElementById('forwardBtn');
+            const volumeBtn = document.getElementById('volumeBtn');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            
+            let currentVideo = null;
+            let isPlaying = true;
+            let isMuted = false;
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('active');
+            });
+            
+            // Book Me button functionality
+            bookMeBtn.addEventListener('click', function() {
+                // Replace with your actual portfolio URL
+                window.open('https://your-portfolio-website.com', '_blank');
+            });
+            
+            // Filter button functionality
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // In a real implementation, this would filter videos
+                    // For now, we'll just add a visual effect
+                    const videoCards = document.querySelectorAll('.video-card');
+                    videoCards.forEach(card => {
+                        card.style.animation = 'fadeIn 0.5s ease';
+                    });
+                });
+            });
+            
+            // Watch button functionality
+            watchBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const videoId = this.getAttribute('data-video');
+                    const videoTitle = this.getAttribute('data-title');
+                    playVideo(videoId, videoTitle);
+                });
+            });
+            
+            // Play icon functionality
+            playIcons.forEach(icon => {
+                icon.addEventListener('click', function() {
+                    const card = this.closest('.video-card, .featured-video');
+                    const watchBtn = card.querySelector('.watch-video');
+                    if (watchBtn) {
+                        const videoId = watchBtn.getAttribute('data-video');
+                        const videoTitle = watchBtn.getAttribute('data-title');
+                        playVideo(videoId, videoTitle);
+                    }
+                });
+            });
+            
+            // Featured image click functionality
+            featuredImage.addEventListener('click', function() {
+                const watchBtn = document.querySelector('.featured-video .watch-video');
+                if (watchBtn) {
+                    const videoId = watchBtn.getAttribute('data-video');
+                    const videoTitle = watchBtn.getAttribute('data-title');
+                    playVideo(videoId, videoTitle);
+                }
+            });
+            
+            // Modal close functionality
+            playerClose.addEventListener('click', function() {
+                videoPlayerModal.style.display = 'none';
+                // Pause the video when closing
+                youtubeIframe.src = '';
+                isPlaying = false;
+                updatePlayPauseButton();
+            });
+            
+            // Close modal when clicking outside player
+            videoPlayerModal.addEventListener('click', function(e) {
+                if (e.target === videoPlayerModal) {
+                    videoPlayerModal.style.display = 'none';
+                    // Pause the video when closing
+                    youtubeIframe.src = '';
+                    isPlaying = false;
+                    updatePlayPauseButton();
+                }
+            });
+            
+            // Play/Pause button functionality
+            playPauseBtn.addEventListener('click', function() {
+                // Since we can't control YouTube iframe directly due to security restrictions,
+                // we'll simulate the functionality by reloading the iframe
+                if (isPlaying) {
+                    // Pause by removing autoplay
+                    youtubeIframe.src = youtubeIframe.src.replace('autoplay=1', 'autoplay=0');
+                    isPlaying = false;
+                } else {
+                    // Play by adding autoplay
+                    youtubeIframe.src = youtubeIframe.src.replace('autoplay=0', 'autoplay=1');
+                    isPlaying = true;
+                }
+                updatePlayPauseButton();
+            });
+            
+            // Rewind button functionality
+            rewindBtn.addEventListener('click', function() {
+                // In a real implementation, this would seek backward
+                // For YouTube iframes, we can't control this directly
+                alert('Rewind functionality would work with a custom video player');
+            });
+            
+            // Forward button functionality
+            forwardBtn.addEventListener('click', function() {
+                // In a real implementation, this would seek forward
+                // For YouTube iframes, we can't control this directly
+                alert('Forward functionality would work with a custom video player');
+            });
+            
+            // Volume button functionality
+            volumeBtn.addEventListener('click', function() {
+                isMuted = !isMuted;
+                if (isMuted) {
+                    volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                    // In a real implementation, this would mute the video
+                } else {
+                    volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    // In a real implementation, this would unmute the video
+                }
+            });
+            
+            // Fullscreen button functionality
+            fullscreenBtn.addEventListener('click', function() {
+                const iframe = youtubeIframe;
+                if (iframe.requestFullscreen) {
+                    iframe.requestFullscreen();
+                } else if (iframe.webkitRequestFullscreen) {
+                    iframe.webkitRequestFullscreen();
+                } else if (iframe.msRequestFullscreen) {
+                    iframe.msRequestFullscreen();
+                }
+            });
+            
+            // Function to update play/pause button
+            function updatePlayPauseButton() {
+                if (isPlaying) {
+                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            }
+            
+            // Function to play video in modal
+            function playVideo(videoId, title) {
+                // Set the YouTube iframe source with autoplay
+                youtubeIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+                
+                // Set the video title and view count
+                playerTitle.textContent = title;
+                infoTitle.textContent = title;
+                
+                // Find the video data and set view count
+                const videoKey = Object.keys(videos).find(key => videos[key].id === videoId);
+                if (videoKey) {
+                    viewCount.textContent = videos[videoKey].views + ' views';
+                }
+                
+                // Show the modal and set playing state
+                videoPlayerModal.style.display = 'block';
+                isPlaying = true;
+                updatePlayPauseButton();
+                
+                // Store current video
+                currentVideo = videoId;
+            }
+            
+            // Add floating animation to featured video
+            const featuredVideo = document.querySelector('.featured-video');
+            featuredVideo.style.animationDelay = '0.2s';
+            
+            // Add hover effects to video cards
+            const videoCards = document.querySelectorAll('.video-card');
+            videoCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

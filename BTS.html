@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Watt World | Home</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="site data/IMG/logo png.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --secondary: #9d4edd;
+            --dark: #0a0a1f;
+            --darker: #050510;
+            --light: #e2e2e2;
+            --accent: #ff2a6d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 243, 255, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 10, 31, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--primary);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-image {
+    height: 40px; /* Adjust as needed */
+    width: auto;
+}
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .book-me {
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .book-me:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(255, 42, 109, 0.7);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 160px);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+            padding: 2rem 2rem 0;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .bts-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        /* BTS Sections */
+        .bts-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* Production Grid */
+        .production-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .production-card {
+            background: rgba(10, 10, 31, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--secondary);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .production-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.4);
+        }
+
+        .production-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--primary);
+        }
+
+        .production-content {
+            padding: 1.5rem;
+        }
+
+        .production-category {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .production-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .production-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--light);
+        }
+
+        /* Equipment Showcase */
+        .equipment-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .equipment-card {
+            background: rgba(10, 10, 31, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--secondary);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .equipment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+        }
+
+        .equipment-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .equipment-name {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .equipment-specs {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Process Timeline */
+        .process-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-content {
+            background: rgba(10, 10, 31, 0.7);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid var(--secondary);
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -40px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -40px;
+        }
+
+        .timeline-step {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .timeline-description {
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .team-card {
+            background: rgba(10, 10, 31, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--secondary);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .team-name {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .team-role {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: var(--light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .team-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(5, 5, 16, 0.8);
+            border: 1px solid var(--secondary);
+            border-radius: 50%;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .team-social a:hover {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* BTS Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            border: 1px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(157, 78, 221, 0.4);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 1rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* BTS Video Section */
+        .bts-video-section {
+            margin-bottom: 3rem;
+        }
+
+        .video-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .bts-video-card {
+            background: rgba(10, 10, 31, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .bts-video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(157, 78, 221, 0.4);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--primary);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .video-thumbnail:hover .video-play {
+            background: rgba(0, 243, 255, 0.8);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-content {
+            padding: 1.5rem;
+        }
+
+        .video-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .video-description {
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                text-shadow: 0 0 10px var(--primary);
+            }
+            50% {
+                text-shadow: 0 0 20px var(--primary), 0 0 30px var(--primary);
+            }
+            100% {
+                text-shadow: 0 0 10px var(--primary);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 31, 0.95);
+                flex-direction: column;
+                padding: 1rem 0;
+                text-align: center;
+                border-top: 1px solid var(--primary);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .process-timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: calc(100% - 80px);
+                left: 80px !important;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                padding: 1rem 1rem 0;
+            }
+
+            .page-subtitle {
+                padding: 0 1rem;
+            }
+
+            .bts-container {
+                padding: 0 1rem 2rem;
+            }
+
+            .production-grid,
+            .equipment-showcase,
+            .team-grid,
+            .gallery-grid,
+            .video-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+    <img src="site data/IMG/logo png.png" alt="The Watt World" class="logo-image">
+    <span>The Watt World</span>
+</div>
+            
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="article.html">Articles</a>
+                <a href="watch.html">Watch Now</a>
+                <a href="bts.html" class="active">BTS</a>
+                <a href="about.html">About Us</a>
+                <a href="supporter.html">Supporter</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            
+            <button class="book-me" id="bookMeBtn">
+                <i class="fas fa-rocket"></i> Book Me
+            </button>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1 class="page-title">Behind The Scenes</h1>
+        <p class="page-subtitle">Take an exclusive look behind the curtain at how we create our sci-fi content. From concept to final cut, explore our creative process.</p>
+        
+        <div class="bts-container">
+            <!-- Production Process Section -->
+            <section class="bts-section">
+                <h2 class="section-title">Our Production Process</h2>
+                <div class="production-grid">
+                    <div class="production-card floating">
+                        <img src="https://via.placeholder.com/400x200/0a0a1f/00f3ff?text=Concept+Development" alt="Concept Development" class="production-image">
+                        <div class="production-content">
+                            <span class="production-category">Pre-Production</span>
+                            <h3 class="production-title">Concept Development</h3>
+                            <p class="production-description">Where ideas are born and shaped into compelling sci-fi narratives through brainstorming sessions and research.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="production-card floating" style="animation-delay: 0.2s;">
+                        <img src="https://via.placeholder.com/400x200/0a0a1f/9d4edd?text=Scriptwriting" alt="Scriptwriting" class="production-image">
+                        <div class="production-content">
+                            <span class="production-category">Pre-Production</span>
+                            <h3 class="production-title">Scriptwriting & Storyboarding</h3>
+                            <p class="production-description">Transforming concepts into detailed scripts and visual storyboards that guide our production.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="production-card floating" style="animation-delay: 0.4s;">
+                        <img src="https://via.placeholder.com/400x200/0a0a1f/ff2a6d?text=Filming" alt="Filming" class="production-image">
+                        <div class="production-content">
+                            <span class="production-category">Production</span>
+                            <h3 class="production-title">Filming & Recording</h3>
+                            <p class="production-description">Bringing stories to life through careful cinematography, lighting, and audio recording.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Process Timeline -->
+                <div class="process-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <span class="timeline-step">Step 1</span>
+                            <h3 class="timeline-title">Idea Generation</h3>
+                            <p class="timeline-description">We start with brainstorming sessions where we explore futuristic concepts, technologies, and philosophical questions that could shape our content.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <span class="timeline-step">Step 2</span>
+                            <h3 class="timeline-title">Research & Development</h3>
+                            <p class="timeline-description">Each concept undergoes rigorous research to ensure scientific accuracy while maintaining creative freedom for compelling storytelling.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <span class="timeline-step">Step 3</span>
+                            <h3 class="timeline-title">Script Finalization</h3>
+                            <p class="timeline-description">Our writing team crafts detailed scripts, balancing scientific concepts with engaging narratives that appeal to both experts and casual viewers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <span class="timeline-step">Step 4</span>
+                            <h3 class="timeline-title">Production & Filming</h3>
+                            <p class="timeline-description">Using state-of-the-art equipment, we bring our scripts to life through careful cinematography, lighting, and set design.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <span class="timeline-step">Step 5</span>
+                            <h3 class="timeline-title">Post-Production</h3>
+                            <p class="timeline-description">Our editing team works magic with visual effects, sound design, and color grading to create the final immersive experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Equipment Section -->
+            <section class="bts-section">
+                <h2 class="section-title">Our Equipment</h2>
+                <div class="equipment-showcase">
+                    <div class="equipment-card">
+                        <div class="equipment-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="equipment-name">Cinema Camera</h3>
+                        <p class="equipment-specs">Blackmagic URSA Mini Pro 4.6K G2 - Capturing stunning 4.6K footage with professional color science.</p>
+                    </div>
+                    
+                    <div class="equipment-card">
+                        <div class="equipment-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h3 class="equipment-name">Audio Setup</h3>
+                        <p class="equipment-specs">Rode NTG5 shotgun mics with Zoom F6 recorder - Crystal clear audio capture for immersive experiences.</p>
+                    </div>
+                    
+                    <div class="equipment-card">
+                        <div class="equipment-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="equipment-name">Lighting</h3>
+                        <p class="equipment-specs">Aputure 300x & 120d lights with sophisticated modifiers - Creating the perfect mood and atmosphere.</p>
+                    </div>
+                    
+                    <div class="equipment-card">
+                        <div class="equipment-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3 class="equipment-name">Editing Station</h3>
+                        <p class="equipment-specs">Custom-built PC with RTX 4090 - Handling intensive VFX and 4K editing with ease.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Team Section -->
+            <section class="bts-section">
+                <h2 class="section-title">Meet The Team</h2>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <h3 class="team-name">Alex Morgan</h3>
+                        <p class="team-role">Creative Director & Host</p>
+                        <p class="team-bio">Visionary storyteller with a passion for exploring the intersection of science and fiction.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="team-name">Sarah Chen</h3>
+                        <p class="team-role">Cinematographer & Editor</p>
+                        <p class="team-bio">Technical wizard who transforms raw footage into cinematic masterpieces.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <h3 class="team-name">Marcus Wright</h3>
+                        <p class="team-role">Writer & Researcher</p>
+                        <p class="team-bio">Science communicator who ensures our content is both accurate and engaging.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-medium"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="team-name">Jasmine Patel</h3>
+                        <p class="team-role">VFX Artist & Sound Designer</p>
+                        <p class="team-bio">Creates immersive audio-visual experiences that transport viewers to other worlds.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-artstation"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- BTS Gallery -->
+            <section class="bts-section">
+                <h2 class="section-title">Studio & Production Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/300x300/0a0a1f/00f3ff?text=Studio+Setup" alt="Studio Setup" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <p>Our main filming studio with green screen setup</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/300x300/0a0a1f/9d4edd?text=Editing+Bay" alt="Editing Bay" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <p>Post-production workstation with multiple monitors</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/300x300/0a0a1f/ff2a6d?text=Props+Collection" alt="Props Collection" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <p>Our growing collection of sci-fi props and gadgets</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/300x300/0a0a1f/00f3ff?text=Sound+Booth" alt="Sound Booth" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <p>Professional audio recording and mixing setup</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/300x300/0a0a1f/9d4edd?text=Concept+Wall" alt="Concept Wall" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <p>Brainstorming wall with concept art and story ideas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/300x300/0a0a1f/ff2a6d?text=Equipment+Rack" alt="Equipment Rack" class="gallery-image">
+                        <div class="gallery-overlay">
+                            <p>Organized equipment storage and maintenance area</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- BTS Videos -->
+            <section class="bts-section">
+                <h2 class="section-title">Behind The Scenes Videos</h2>
+                <div class="bts-video-section">
+                    <div class="video-showcase">
+                        <div class="bts-video-card">
+                            <div class="video-thumbnail">
+                                <img src="https://via.placeholder.com/400x200/0a0a1f/00f3ff?text=Making+Of+Episode" alt="Making Of Episode">
+                                <div class="video-play">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                            <div class="video-content">
+                                <h3 class="video-title">Making of "Quantum Reality"</h3>
+                                <p class="video-description">See how we created the mind-bending visual effects for our most complex episode yet.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bts-video-card">
+                            <div class="video-thumbnail">
+                                <img src="https://via.placeholder.com/400x200/0a0a1f/9d4edd?text=Studio+Tour" alt="Studio Tour">
+                                <div class="video-play">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                            <div class="video-content">
+                                <h3 class="video-title">Full Studio Tour</h3>
+                                <p class="video-description">Take an exclusive tour of The Watt World studio and see where the magic happens.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bts-video-card">
+                            <div class="video-thumbnail">
+                                <img src="https://via.placeholder.com/400x200/0a0a1f/ff2a6d?text=VFX+Breakdown" alt="VFX Breakdown">
+                                <div class="video-play">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                            <div class="video-content">
+                                <h3 class="video-title">VFX Breakdown: Cyberpunk City</h3>
+                                <p class="video-description">Step-by-step look at how we built the futuristic cityscape from scratch.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-patreon"></i></a>
+        </div>
+        <p class="copyright">© 2023 The Watt World. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinksContainer = document.querySelector('.nav-links');
+            const bookMeBtn = document.getElementById('bookMeBtn');
+            const videoCards = document.querySelectorAll('.bts-video-card');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('active');
+            });
+            
+            // Book Me button functionality
+            bookMeBtn.addEventListener('click', function() {
+                // Replace with your actual portfolio URL
+                window.open('https://your-portfolio-website.com', '_blank');
+            });
+            
+            // Video card click functionality
+            videoCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // In a real implementation, this would open a video player
+                    alert('This would open a BTS video player. In a real implementation, you would embed a video here.');
+                });
+            });
+            
+            // Gallery item click functionality
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // In a real implementation, this would open a lightbox
+                    alert('This would open an image lightbox with a larger view of the BTS photo.');
+                });
+            });
+            
+            // Add floating animation to production cards
+            const productionCards = document.querySelectorAll('.production-card');
+            productionCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Add hover effects to equipment cards
+            const equipmentCards = document.querySelectorAll('.equipment-card');
+            equipmentCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
